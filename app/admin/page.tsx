@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import RunClubMarquee from "@/app/components/RunClubMarquee";
 
 export default async function AdminDashboardPage() {
   const supabase = await createClient();
@@ -33,48 +34,53 @@ export default async function AdminDashboardPage() {
     redirect("/login");
   }
 
+ 
   return (
-    <main className="min-h-screen bg-[#031429] px-5 py-10 text-white sm:px-10">
+    <main className="min-h-screen bg-[#031429] px-5 py-10 pb-28 text-white sm:px-10">
       <div className="mx-auto max-w-6xl">
 
+        {/* Header */}
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-6">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-orange-400">
+            <p className="text-sm font-semibold uppercase tracking-widest text-emerald-500">
               ALX Run Club
             </p>
+
             <h1 className="mt-2 text-2xl font-bold">
               Admin Dashboard
             </h1>
           </div>
 
           <form action={signOut}>
-            <button className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#031429] hover:bg-red-700 hover:text-white">
+            <button className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#031429] transition hover:bg-red-700 hover:text-white">
               Sign out
             </button>
           </form>
         </header>
 
-        <section className="mt-12">
-          <p className="text-sm text-orange-400">
+        {/* Welcome Section */}
+        <section className="mt-10">
+          <p className="text-sm font-semibold text-emerald-500">
             Administrator
           </p>
 
-          <h2 className="mt-2 text-4xl font-bold">
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
             Welcome, {adminName}.
           </h2>
 
-          <p className="mt-3 max-w-xl text-gray-300">
+          <p className="mt-3 max-w-xl text-sm leading-6 text-gray-300 sm:text-base">
             Manage the ALX Run Club community, challenges and member activities.
           </p>
         </section>
 
-        <section className="mt-10 grid gap-5 md:grid-cols-2">
+        {/* Management Cards */}
+        <section className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
           <Link
             href="/admin/challenges"
-            className="rounded-2xl border border-orange-400/30 bg-orange-500/10 p-7 transition hover:-translate-y-1"
+            className="group flex flex-col rounded-2xl border border-white/10 bg-gray-50 p-6 text-[#031429] transition hover:-translate-y-1 hover:shadow-xl sm:p-7"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-orange-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
               Challenge management
             </p>
 
@@ -82,70 +88,71 @@ export default async function AdminDashboardPage() {
               Manage Challenges
             </h3>
 
-            <p className="mt-3 text-sm leading-6 text-gray-300">
-              Create new challenges, publish drafts and manage existing club challenges.
+            <p className="mt-3 flex-1 text-sm leading-6 text-gray-600">
+              Create new challenges, activate drafts and manage existing club challenges.
             </p>
 
-            <span className="mt-6 inline-block font-semibold text-orange-400">
+            <span className="mt-6 inline-block text-sm font-bold text-[#031429] group-hover:text-emerald-700">
               Open challenge manager →
             </span>
           </Link>
 
-     <Link
-  href="/admin/members"
-  className="rounded-2xl border border-white/10 bg-white/5 p-7 transition hover:-translate-y-1"
->
-  <p className="text-sm font-semibold uppercase tracking-wider text-gray-400">
-    Community management
-  </p>
+          <Link
+            href="/admin/members"
+            className="group flex flex-col rounded-2xl border border-white/10 bg-gray-50 p-6 text-[#031429] transition hover:-translate-y-1 hover:shadow-xl sm:p-7"
+          >
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              Community management
+            </p>
 
-  <h3 className="mt-3 text-2xl font-bold">
-    Members
-  </h3>
+            <h3 className="mt-3 text-2xl font-bold">
+              Members
+            </h3>
 
-  <p className="mt-3 text-sm leading-6 text-gray-300">
-    View registered runners, check membership details and manage administrator access.
-  </p>
+            <p className="mt-3 flex-1 text-sm leading-6 text-gray-600">
+              View registered runners, check membership details and manage administrator access.
+            </p>
 
-  <span className="mt-6 inline-block text-sm font-semibold text-orange-400">
-    View members →
-  </span>
-</Link>
-<Link
-  href="/admin/activities"
-  className="rounded-2xl border border-white/10 bg-white/5 p-7 transition hover:-translate-y-1"
->
-  <p className="text-sm font-semibold uppercase tracking-wider text-gray-400">
-    Activity monitoring
-  </p>
+            <span className="mt-6 inline-block text-sm font-bold text-[#031429] group-hover:text-emerald-700">
+              View members →
+            </span>
+          </Link>
 
-  <h3 className="mt-3 text-2xl font-bold">
-    Member Activities
-  </h3>
+          <Link
+            href="/admin/activities"
+            className="group flex flex-col rounded-2xl border border-white/10 bg-gray-50 p-6 text-[#031429] transition hover:-translate-y-1 hover:shadow-xl sm:p-7"
+          >
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              Activity monitoring
+            </p>
 
-  <p className="mt-3 text-sm leading-6 text-gray-300">
-    Review members logged runs, distances and challenge participation.
-  </p>
+            <h3 className="mt-3 text-2xl font-bold">
+              Member Activities
+            </h3>
 
-  <span className="mt-6 inline-block text-sm font-semibold text-orange-400">
-    View activities →
-  </span>
-</Link>
+            <p className="mt-3 flex-1 text-sm leading-6 text-gray-600">
+              Review members&apos; logged runs, distances and challenge participation.
+            </p>
 
+            <span className="mt-6 inline-block text-sm font-bold text-[#031429] group-hover:text-emerald-700">
+              View activities →
+            </span>
+          </Link>
 
         </section>
 
-        <div className="mt-10">
-<Link
-  href="/dashboard"
-  className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full border border-orange-400/30 bg-red-700 px-5 py-3 text-sm font-bold shadow-xl transition hover:-translate-y-1 hover:bg-orange-50 text-[#031429]"
->
-  <span>Member Dashboard</span>
-  <span>↗</span>
-</Link>
-        </div>
+        {/* Member Dashboard */}
+        <Link
+          href="/dashboard"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-[#031429] shadow-xl transition hover:-translate-y-1 hover:bg-emerald-400"
+        >
+          <span>Member Dashboard</span>
+          <span>↗</span>
+        </Link>
 
       </div>
+
+         
     </main>
   );
 }

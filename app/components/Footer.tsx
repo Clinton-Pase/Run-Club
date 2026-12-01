@@ -33,7 +33,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="YOUR_STRAVA_URL"
+              href="https://strava.app.link/xE1yxdd5v8b?utm_source=chatgpt.com"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border border-white/40 px-6 py-3 text-sm font-bold uppercase tracking-wide transition-all hover:bg-white hover:text-emerald-500"
@@ -74,7 +74,7 @@ export default function Footer() {
                 ALX RUN CLUB
               </h3>
 
-              <p className="mt-2 text-sm text-white/40">
+              <p className="mt-2 text-sm text-white">
                 Run. Connect. Grow.
               </p>
             </div>
@@ -110,7 +110,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="#join"
+                href="/signup"
                 className="font-bold text-white"
               >
                 Join Us
@@ -118,7 +118,7 @@ export default function Footer() {
             </nav>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/30 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {new Date().getFullYear()} ALX Run Club. All rights reserved.
             </p>

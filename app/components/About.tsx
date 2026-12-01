@@ -6,6 +6,16 @@ import about2 from "./assets/about2.jpeg";
 import about1 from "./assets/about1.jpg";
 import about3 from "./assets/about3.jpeg";
 import Group from "./assets/Group.jpg";
+import groupie1 from "./assets/groupie1 (2).jpeg";
+import groupie3 from "./assets/groupie1 (3).jpeg";
+import groupie4 from "./assets/groupie1 (5).jpeg";
+import groupie5 from "./assets/groupie1 (7).jpeg";
+import miles1 from "./assets/miles (1).jpeg";
+import miles2 from "./assets/miles (2).jpeg";
+import club1 from "./assets/club (2).jpeg";
+import club2 from "./assets/club (3).jpeg";
+import club3 from "./assets/club (4).jpeg";
+
 
 const images = [
   {
@@ -23,7 +33,39 @@ const images = [
   {
     src: Group,
     alt: "ALX Run Club members",
+  },  {
+    src: groupie1,
+    alt: "ALX Run Club members running together",
   },
+  {
+    src: groupie3,
+    alt: "ALX Run Club community",
+  },
+  {
+    src: groupie4,
+    alt: "ALX Run Club runners",
+  },
+  {
+    src:groupie5,
+    alt: "ALX Run Club members",
+  },
+  {
+    src:miles1,
+    alt: "ALX Run Club members running together",
+  },
+  {
+    src:miles2,
+    alt: "ALX Run Club members running together",
+  },
+  {
+    src:club1,
+    alt: "ALX Run Club members at club event",
+  },
+  {
+    src:club2,
+    alt: "ALX Run Club members at club event",
+  },
+ 
 ];
 
 export default function About() {
@@ -141,7 +183,7 @@ export default function About() {
           </div>
 
           {/* Values */}
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-wide text-emerald-500">
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-wide text-emerald-500 cursor-pointer">
             <span>Community</span>
             <span>Consistency</span>
             <span>Growth</span>
@@ -150,15 +192,15 @@ export default function About() {
           {/* CTAs */}
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <a
-              href="#join"
+              href="https://chat.whatsapp.com/Kuf1Z7vRENKL0nwbleewpm?s=cl&p=i&iam=2"
               className="inline-flex items-center justify-center rounded-full bg-gray-950 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-all hover:bg-emerald-500 hover:scale-[1.02]"
             >
-              Join Us
+              Whatsapp Group
               <span className="ml-3">→</span>
             </a>
 
             <a
-              href="#"
+              href="https://strava.app.link/xE1yxdd5v8b?utm_source=chatgpt.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-gray-300 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-gray-900 transition-all hover:border-gray-900 hover:scale-[1.02]"

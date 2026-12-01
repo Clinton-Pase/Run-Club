@@ -219,9 +219,9 @@ export default function ProfileClient({
                   switchTab("preferences")
                 }
                 className={`border-t border-zinc-200 px-4 py-4 text-sm font-semibold transition sm:flex-1 sm:border-t-0 sm:px-6 ${
-                  activeTab === "preferences"
-                    ? "border-b-2 border-[#000] bg-white text-[#031429]"
-                    : "text-zinc-700 hover:bg-zinc-100"
+              activeTab === "preferences"
+  ? "shadow-[inset_0_-2px_0_#000] bg-white text-[#031429]"
+  : "text-zinc-700 hover:bg-zinc-100"
                 }`}
               >
                 Preferences
@@ -233,9 +233,9 @@ export default function ProfileClient({
                   switchTab("account")
                 }
                 className={`border-l border-t border-zinc-200 px-4 py-4 text-sm font-semibold transition sm:flex-1 sm:border-l-0 sm:border-t-0 sm:px-6 ${
-                  activeTab === "account"
-                    ? "border-b-2 border-[#000] bg-white text-[#031429]"
-                    : "text-zinc-700 hover:bg-zinc-100"
+            activeTab === "account"
+  ? "shadow-[inset_0_-2px_0_#000] bg-white text-[#031429]"
+  : "text-zinc-700 hover:bg-zinc-100"
                 }`}
               >
                 Account

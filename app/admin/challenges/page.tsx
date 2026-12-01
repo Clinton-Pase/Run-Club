@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CreateChallengeForm from "./CreateChallengeForm";
+import RunClubMarquee from "@/app/components/RunClubMarquee";
 import {
   publishChallenge,
   unpublishChallenge,
@@ -44,33 +45,47 @@ export default async function AdminChallengesPage() {
   return (
     <main className="min-h-screen bg-[#031429] px-5 py-10 text-white sm:px-10">
       <div className="mx-auto max-w-6xl">
-        <header className="flex items-center justify-between">
+
+        {/* Header */}
+        <header className="border-b border-white/10 pb-6">
           <div>
             <Link
-              href="/dashboard"
-              className="text-sm font-semibold text-orange-400"
+              href="/admin"
+              className="text-sm font-semibold text-emerald-400 hover:text-white"
             >
-              ← Member dashboard
+              ← Back to Admin Dashboard
             </Link>
 
-            <h1 className="mt-4 text-3xl font-bold">
+            <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
               Challenge Manager
             </h1>
 
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-3 text-sm text-gray-300">
               Create and manage ALX Run Club challenges.
             </p>
           </div>
         </header>
 
+        {/* Create Challenge */}
         <div className="mt-8">
-  <CreateChallengeForm />
-</div>
+          <CreateChallengeForm />
+        </div>
 
+        {/* Existing Challenges */}
         <section className="mt-10">
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold">
+              Club Challenges
+            </h2>
+
+            <p className="mt-2 text-sm text-gray-300">
+              View and manage all existing challenges.
+            </p>
+          </div>
+
           {challenges?.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
-              <p className="text-zinc-400">
+            <div className="rounded-2xl bg-gray-50 p-8">
+              <p className="text-gray-600">
                 No challenges have been created yet.
               </p>
             </div>
@@ -79,15 +94,12 @@ export default async function AdminChallengesPage() {
               {challenges?.map((challenge) => (
                 <article
                   key={challenge.id}
-                  className="rounded-2xl border border-white/10 bg-zinc-900 p-6"
+                  className="rounded-2xl bg-gray-50 p-6 text-[#031429] sm:p-7"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
-                        {challenge.challenge_type.replace(
-                          "_",
-                          " "
-                        )}
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                        {challenge.challenge_type.replace("_", " ")}
                       </p>
 
                       <h2 className="mt-2 text-xl font-bold">
@@ -95,22 +107,32 @@ export default async function AdminChallengesPage() {
                       </h2>
                     </div>
 
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs capitalize">
+                    <span
+                      className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold capitalize ${
+                        challenge.status === "active"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : challenge.status === "archived"
+                            ? "bg-gray-200 text-gray-600"
+                            : challenge.status === "draft"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-blue-100 text-blue-800"
+                      }`}
+                    >
                       {challenge.status}
                     </span>
                   </div>
 
-                  <p className="mt-4 text-sm leading-6 text-zinc-400">
+                  <p className="mt-4 text-sm leading-6 text-gray-600">
                     {challenge.description}
                   </p>
 
                   {challenge.target_value && (
-                    <div className="mt-5">
-                      <p className="text-xs uppercase tracking-wider text-zinc-500">
+                    <div className="mt-5 rounded-xl bg-[#031429] p-4 text-white">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
                         Target
                       </p>
 
-                      <p className="mt-1 text-lg font-semibold">
+                      <p className="mt-1 text-xl font-bold">
                         {challenge.target_value}{" "}
                         {challenge.target_unit}
                       </p>
@@ -118,18 +140,24 @@ export default async function AdminChallengesPage() {
                   )}
 
                   <div className="mt-5 grid grid-cols-2 gap-4 text-sm">
-                    <div>
-                      <p className="text-zinc-500">Starts</p>
-                      <p className="mt-1">
+                    <div className="rounded-xl bg-gray-200/70 p-4">
+                      <p className="text-xs font-medium text-gray-600">
+                        Starts
+                      </p>
+
+                      <p className="mt-1 font-semibold">
                         {new Date(
                           challenge.start_date
                         ).toLocaleDateString("en-NG")}
                       </p>
                     </div>
 
-                    <div>
-                      <p className="text-zinc-500">Ends</p>
-                      <p className="mt-1">
+                    <div className="rounded-xl bg-gray-200/70 p-4">
+                      <p className="text-xs font-medium text-gray-600">
+                        Ends
+                      </p>
+
+                      <p className="mt-1 font-semibold">
                         {new Date(
                           challenge.end_date
                         ).toLocaleDateString("en-NG")}
@@ -137,47 +165,54 @@ export default async function AdminChallengesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-6 border-t border-white/10 pt-5">
-                    <p className="text-xs text-zinc-500">
-                      Scoring
+                  <div className="mt-6 border-t border-gray-200 pt-5">
+                    <p className="text-xs uppercase tracking-wider text-gray-500">
+                      Scoring method
                     </p>
 
-                    <p className="mt-1 text-sm capitalize">
-                      {challenge.scoring_method.replace(
-                        "_",
-                        " "
-                      )}
+                    <p className="mt-1 text-sm font-semibold capitalize">
+                      {challenge.scoring_method.replace("_", " ")}
                     </p>
                   </div>
-                  <div className="mt-6 flex gap-3">
-  {challenge.status === "draft" && (
-    <form action={publishChallenge.bind(null, challenge.id)}>
-      <button
-        type="submit"
-        className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold hover:bg-orange-600"
-      >
-        Activate Challenge
-      </button>
-    </form>
-  )}
 
-  {challenge.status === "upcoming" && (
-    <form action={unpublishChallenge.bind(null, challenge.id)}>
-      <button
-        type="submit"
-        className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/5"
-      >
-        Unpublish
-      </button>
-    </form>
-  )}
-</div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {challenge.status === "draft" && (
+                      <form
+                        action={publishChallenge.bind(null, challenge.id)}
+                      >
+                        <button
+                          type="submit"
+                          className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#031429] transition hover:bg-emerald-400"
+                        >
+                          Activate Challenge
+                        </button>
+                      </form>
+                    )}
+
+                    {challenge.status === "upcoming" && (
+                      <form
+                        action={unpublishChallenge.bind(null, challenge.id)}
+                      >
+                        <button
+                          type="submit"
+                          className="rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold text-[#031429] transition hover:bg-gray-200"
+                        >
+                          Unpublish
+                        </button>
+                      </form>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
           )}
         </section>
       </div>
+
+      
+                  <div className="absolute bottom-[51 rem] left-0 w-full min-w-0 overflow-hidden">
+                    <RunClubMarquee />
+                  </div>
     </main>
   );
 }

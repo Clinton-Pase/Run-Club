@@ -11,7 +11,7 @@ export default function CreateChallengeForm() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="rounded-lg bg-orange-500 px-5 py-3 text-sm font-bold text-white hover:bg-orange-600"
+        className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#031429] transition hover:bg-emerald-400"
       >
         {open ? "Close form" : "+ Create challenge"}
       </button>
@@ -19,19 +19,19 @@ export default function CreateChallengeForm() {
       {open && (
         <form
           action={createChallenge}
-          className="mt-6 rounded-2xl border border-white/10 bg-zinc-900 p-6"
+          className="mt-6 rounded-2xl bg-gray-50 p-5 text-[#031429] sm:p-8"
         >
           <h2 className="text-xl font-bold">
             Create a challenge
           </h2>
 
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-gray-600">
             New challenges are saved as drafts until you publish them.
           </p>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm text-zinc-300">
+              <label className="mb-2 block text-sm font-semibold text-[#031429]">
                 Challenge name
               </label>
 
@@ -39,7 +39,7 @@ export default function CreateChallengeForm() {
                 name="name"
                 required
                 placeholder="e.g. November 200 KM Club"
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full min-w-0 rounded-xl border border-transparent bg-[#031429] px-4 py-3 text-white placeholder:text-gray-400 outline-none focus:border-emerald-500 [color-scheme:dark]"
               />
             </div>
 
@@ -52,7 +52,7 @@ export default function CreateChallengeForm() {
                 name="description"
                 rows={4}
                 placeholder="Explain what members need to do."
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -64,7 +64,7 @@ export default function CreateChallengeForm() {
               <select
                 name="challenge_type"
                 required
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               >
                 <option value="">Select type</option>
                 <option value="distance">Distance</option>
@@ -90,7 +90,7 @@ export default function CreateChallengeForm() {
               <select
                 name="scoring_method"
                 required
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               >
                 <option value="">
                   Select scoring method
@@ -127,7 +127,7 @@ export default function CreateChallengeForm() {
                 min="0"
                 step="0.01"
                 placeholder="200"
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -139,7 +139,7 @@ export default function CreateChallengeForm() {
               <input
                 name="target_unit"
                 placeholder="km, days, runs..."
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -152,7 +152,7 @@ export default function CreateChallengeForm() {
                 name="start_date"
                 type="date"
                 required
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -165,7 +165,7 @@ export default function CreateChallengeForm() {
                 name="end_date"
                 type="date"
                 required
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -177,7 +177,7 @@ export default function CreateChallengeForm() {
               <input
                 name="badge_name"
                 placeholder="e.g. 200 KM Finisher"
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -189,7 +189,7 @@ export default function CreateChallengeForm() {
               <input
                 name="badge_description"
                 placeholder="Awarded for completing..."
-                className="w-full rounded-lg border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-orange-400"
+                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-emerald-500"
               />
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function CreateChallengeForm() {
           <div className="mt-6 flex justify-end">
             <button
               type="submit"
-              className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-zinc-200"
+              className="w-full rounded-xl bg-[#031429] px-6 py-3 text-sm font-bold text-white transition hover:bg-emerald-700 sm:w-auto"
             >
               Save as draft
             </button>

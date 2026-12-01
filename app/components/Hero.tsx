@@ -1,11 +1,12 @@
 import Image from "next/image";
 import HeroImage from "./assets/about2.jpeg";
+import Link from "next/link";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#0b2a53] md:max-h-[110vh]"
+      className="relative overflow-hidden bg-[#0b2a53] md:max-h-[115vh]"
     >
       <div className="grid min-h-screen w-full grid-cols-1 items-center md:grid-cols-2">
 
@@ -15,6 +16,7 @@ export default function Hero() {
             ALX Run Club
           </p>
 
+
           <h1 className="hero-popup-delay-1 max-w-2xl text-[3.8rem] font-[700] uppercase leading-[0.9] tracking-tight md:text-8xl">
             Run.
             <br />
@@ -23,14 +25,20 @@ export default function Hero() {
             Do Hard things
           </h1>
 
-          <p className="hero-popup-delay-2 mt-6 max-w-lg text-[1.25rem] leading-relaxed text-emerald-500 md:text-[1.4rem]">
+          <p className="hero-popup-delay-2 mt-2 max-w-lg text-[1.25rem] leading-relaxed text-emerald-500 md:text-[1.4rem]">
             More than running. A community of people pushing forward,
             one kilometre at a time.
           </p>
+          <Link
+  href="https://chat.whatsapp.com/Kuf1Z7vRENKL0nwbleewpm?s=cl&p=i&iam=2"
+  className="hero-popup-delay-2 mt-8 inline-flex items-center justify-center rounded-lg bg-emerald-500 px-8 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-400"
+>
+  Join Us
+</Link>
         </div>
 
         {/* Image */}
-        <div className="relative h-[55vh] min-h-[400px] w-full md:h-screen">
+        <div className="relative h-[55vh] min-h-[500px] w-full md:h-screen">
           <Image
             src={HeroImage}
             alt="ALX Run Club runner"

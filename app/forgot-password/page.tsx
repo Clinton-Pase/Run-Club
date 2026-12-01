@@ -68,9 +68,21 @@ export default function ForgotPasswordPage() {
 
         {message && <p role="status" className="text-sm">{message}</p>}
 
-        <Link href="/login" className="block text-sm text-[#031429]">
-          Back to login
-        </Link>
+     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-4">
+  <Link
+    href="/login"
+    className="text-sm font-medium text-[#031429] hover:underline"
+  >
+    ← Back to login
+  </Link>
+
+  <Link
+    href="/profile"
+    className="text-sm font-medium text-[#031429] hover:underline"
+  >
+    Profile settings →
+  </Link>
+</div>
       </form>
     </main>
   );

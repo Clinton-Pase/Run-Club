@@ -1,41 +1,96 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import about1 from "./assets/Events/Beachrun/about1.jpg";
-import about2 from "./assets/Events/Runday/about2.jpeg";
+import { useState, useRef } from "react";
+import beach1 from "./assets/Events/Beachrun/club (2).jpeg";
+import beach2 from "./assets/Events/Beachrun/groupie1 (6).jpeg";
+import beach3 from "./assets/Events/Beachrun/groupie1 (5).jpeg";
+
+import run1 from "./assets/Events/ccity/groupie1 (8).jpeg";
+import run2 from "./assets/Events/ccity/miles (1).jpeg";
+
+import global1 from "./assets/Events/global/about1.jpg";
+import global2 from "./assets/Events/global/about2.jpeg";
+import global3 from "./assets/Events/global/about3.jpeg";
+
+
+
+import unilag1 from "./assets/Events/Unilag/track (5).jpeg";
+import unilag2 from "./assets/Events/Unilag/track (4).jpeg";
+import unilag3 from "./assets/Events/Unilag/track (6).jpeg";
+
+import half1 from "./assets/Events/Half/miles (2).jpeg";
+import half2 from "./assets/Events/Half/groupie1 (7).jpeg";
+
 
 const events = [
+   {
+    title: "Unilag Track Run",
+    date: "April 2026",
+    cover: unilag1,
+    images: [
+      unilag1,unilag2,unilag3
+    ],
+  },
+  {
+    title: "Global Run Day",
+    date: "June 2026",
+    cover: global1,
+    images: [
+      global1,global2,global3
+    ]
+  },
   {
     title: "5KM Beach Run & Bond",
     date: "September 2026",
-    cover: about1,
+    cover: beach1,
     images: [
-      about1,
+      beach1,beach2,beach3
     ],
   },
   {
-    title: "ALX Community Run",
+    title: "Capital City Run",
     date: "August 2026",
-    cover:about2,
+    cover:run1,
     images: [
-      about2,
+      run2,run1
     ],
   },
-  {
-    title: "Weekend Run",
-    date: "July 2026",
-    cover: about2,
+   {
+    title: "Premium Trust Half Marathon",
+  date: "November 2026",
+    cover: half1,
     images: [
-      about1,
+      run2,run1
     ],
   },
+ 
+
+
 ];
 
 export default function Events() {
   const [selectedEvent, setSelectedEvent] = useState<
     (typeof events)[number] | null
   >(null);
+
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+const slide = (direction: "left" | "right") => {
+  const carousel = carouselRef.current;
+
+  if (!carousel) return;
+
+  const card = carousel.firstElementChild;
+  const scrollAmount = card
+    ? card.getBoundingClientRect().width + 24
+    : 350;
+
+  carousel.scrollBy({
+    left: direction === "left" ? -scrollAmount : scrollAmount,
+    behavior: "smooth",
+  });
+};
 
   return (
     <section id="events" className="bg-gray-50 px-6 py-20 md:py-12">
@@ -59,14 +114,40 @@ export default function Events() {
           </p>
         </div>
 
-        {/* Past Events */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
+       {/* Past Events */}
+
+{/* Carousel Navigation Arrows */}
+<div className="mb-5 flex justify-end gap-3">
+  <button
+    type="button"
+    onClick={() => slide("left")}
+    aria-label="Previous event"
+    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#031429] text-xl text-[#031429] transition-colors hover:bg-[#031429] hover:text-white"
+  >
+    ←
+  </button>
+
+  <button
+    type="button"
+    onClick={() => slide("right")}
+    aria-label="Next event"
+    className="flex h-12 w-12 items-center justify-center rounded-full border border-[#031429] text-xl text-[#031429] transition-colors hover:bg-[#031429] hover:text-white"
+  >
+    →
+  </button>
+</div>
+
+{/* Carousel Container */}
+<div
+  ref={carouselRef}
+  className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+>
+  {events.map((event) => (
             <button
               key={event.title}
               type="button"
               onClick={() => setSelectedEvent(event)}
-              className="group text-left"
+              className="group shrink-0 snap-start basis-[85%] text-left md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
             >
               <div className="relative h-95 overflow-hidden rounded-3xl">
                 <Image
@@ -94,6 +175,7 @@ export default function Events() {
               </div>
             </button>
           ))}
+          
         </div>
 
         {/* Upcoming Race Calendar */}
@@ -117,7 +199,7 @@ export default function Events() {
             href="https://alx.ng/calendar"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-emerald-500 transition-transform hover:scale-105"
+            className="shrink-0 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-emerald-500 transition-transform hover:bg-blue-600 hover:text-white hover:scale-[1.02]"
           >
             Check Out Upcoming Races →
           </a>

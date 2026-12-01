@@ -279,7 +279,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-orange-950"
+             className={`w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 text-white outline-none focus:border-orange-950 ${
+  !isSignup
+    ? "autofill:shadow-[inset_0_0_0_1000px_#031429] autofill:[-webkit-text-fill-color:white] caret-white"
+    : ""
+}`}
               placeholder="you@example.com"
             />
           </div>
@@ -302,17 +306,25 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 pr-20 text-white outline-none focus:border-orange-950"
+              className={`w-full rounded-lg border border-white/10 bg-[#031429] px-4 py-3 pr-20 text-white outline-none focus:border-orange-950 ${
+  !isSignup
+    ? "autofill:shadow-[inset_0_0_0_1000px_#031429] autofill:[-webkit-text-fill-color:white] caret-white"
+    : ""
+}`}
                 placeholder={isSignup ? "At least 8 characters" : "Your password"}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((current) => !current)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute inset-y-0 right-3 text-sm text-gray-300 hover:text-white"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
+         <button
+  type="button"
+  onClick={() => setShowPassword((current) => !current)}
+  aria-label={showPassword ? "Hide password" : "Show password"}
+  className={`absolute inset-y-0 right-3 z-10 flex items-center ${
+    isSignup
+      ? "text-sm text-gray-300 hover:text-white"
+      : "cursor-pointer text-sm font-bold text-white"
+  }`}
+>
+  {showPassword ? "Hide" : "Show"}
+</button>
             </div>
           </div>
 

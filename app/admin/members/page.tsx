@@ -180,9 +180,6 @@ export default async function AdminMembersPage() {
       </div>
 
       
-                  <div className="absolute bottom-[-170] left-0 w-full min-w-0 overflow-hidden">
-                    <RunClubMarquee />
-                  </div>
     </main>
   );
 }

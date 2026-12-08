@@ -6,6 +6,16 @@ import { createClient } from "@/lib/supabase/server";
 import ChallengeNavigation from "@/app/components/ChallengeNavigation";
 import RunClubMarquee from "@/app/components/RunClubMarquee";   
 
+export const metadata = {
+  title: "New Challenge | ALX Run Club",
+  description: "A new ALX Run Club challenge is live. Sign up and run with us.",
+  openGraph: {
+    title: "New Challenge | ALX Run Club",
+    description: "A new challenge is live. Sign up and run with the club.",
+    type: "website",
+  },
+};
+
 
 type ChallengePageProps = {
     params: Promise<{
@@ -35,7 +45,7 @@ export default async function ChallengePage({
       <section className="mx-auto max-w-md rounded-2xl bg-white p-8 text-[#031429]">
         <p className="text-sm font-semibold">ALX Run Club</p>
         <h1 className="mt-2 text-2xl font-bold">
-          You’re invited to a run challenge
+          A new run challenge is live!
         </h1>
 
         <div className="mt-6 flex flex-wrap gap-3">

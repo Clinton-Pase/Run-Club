@@ -28,9 +28,35 @@ export default async function ChallengePage({
     const claims = data?.claims;
 
     if (authError || !claims?.sub) {
-        redirect("/login");
-    }
+  const next = `/challenges/${encodeURIComponent(id)}`;
 
+  return (
+    <main className="min-h-screen bg-[#031429] px-5 py-16">
+      <section className="mx-auto max-w-md rounded-2xl bg-white p-8 text-[#031429]">
+        <p className="text-sm font-semibold">ALX Run Club</p>
+        <h1 className="mt-2 text-2xl font-bold">
+          You’re invited to a run challenge
+        </h1>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href={{ pathname: "/signup", query: { next } }}
+            className="rounded-lg bg-[#031429] px-4 py-3 font-semibold text-white"
+          >
+            Sign up to join
+          </Link>
+
+          <Link
+            href={{ pathname: "/login", query: { next } }}
+            className="rounded-lg border border-zinc-300 px-4 py-3 font-semibold"
+          >
+            Log in
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
 
 const { data: challenge, error } = await supabase
     .from("challenges")

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ChallengeNavigation from "@/app/components/ChallengeNavigation";
 import RunClubMarquee from "@/app/components/RunClubMarquee";
+import CopyChallengeLink from "../components/CopyChallengeLink";
 
 
 export default async function ChallengesPage() {
@@ -135,6 +136,9 @@ export default async function ChallengesPage() {
                   >
                     View challenge
                   </Link>
+                  {challenge.status === "active" && (
+  <CopyChallengeLink id={challenge.id} />
+)}
                 </article>
               ))}
             </div>

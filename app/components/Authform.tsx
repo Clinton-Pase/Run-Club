@@ -30,19 +30,18 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
   const isSignup = mode === "signup";
 
-  function getCallbackUrl() {
-    const url = new URL("/auth/callback", window.location.origin);
-    const requestedNext = searchParams.get("next");
+const requestedNext = searchParams.get("next");
+const next =
+  requestedNext && /^\/challenges\/[A-Za-z0-9_-]+$/.test(requestedNext)
+    ? requestedNext
+    : "/dashboard";
 
-    const next =
-      requestedNext?.startsWith("/") &&
-      !requestedNext.startsWith("//")
-        ? requestedNext
-        : "/dashboard";
+function getCallbackUrl() {
+  const url = new URL("/auth/callback", window.location.origin);
+  url.searchParams.set("next", next);
+  return url.toString();
+}
 
-    url.searchParams.set("next", next);
-    return url.toString();
-  }
 
   function validateEmail(normalizedEmail: string) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -178,7 +177,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
         if (error) throw error;
 
         if (data.session) {
-          window.location.assign("/dashboard");
+         window.location.assign(next);
           return;
         }
 
@@ -195,7 +194,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
         if (error) throw error;
 
-        window.location.assign("/dashboard");
+     window.location.assign(next);
         return;
       }
     } catch (error) {
@@ -405,7 +404,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
         <p className="mt-6 text-center text-sm text-[#031429]">
           {isSignup ? "Already a member? " : "New to ALX Run Club? "}
           <Link
-            href={isSignup ? "/login" : "/signup"}
+          href={{
+  pathname: isSignup ? "/login" : "/signup",
+  query: next === "/dashboard" ? {} : { next },
+}}
             className="font-semibold text-zinc-900 hover:underline"
           >
             {isSignup ? "Log in" : "Create an account"}

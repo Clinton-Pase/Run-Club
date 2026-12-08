@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import CreateChallengeForm from "./CreateChallengeForm";
 import RunClubMarquee from "@/app/components/RunClubMarquee";
+import CopyChallengeLink from "@/app/components/CopyChallengeLink";
 import {
   publishChallenge,
   unpublishChallenge,
@@ -176,6 +177,9 @@ export default async function AdminChallengesPage() {
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-3">
+                    {challenge.status === "active" && (
+  <CopyChallengeLink id={challenge.id} />
+)}
                     {challenge.status === "draft" && (
                       <form
                         action={publishChallenge.bind(null, challenge.id)}
